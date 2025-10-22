@@ -87,5 +87,5 @@ def make_oic_scope_claim_permission_class(claim_name):
             if isinstance(request.auth, dict):
                 if 'universal_id' in request.auth:
                     return request.auth.get(claim_name)
-            return request.user.is_authenticated()
+            return request.user.is_authenticated
     return OICScopeClaimPermission

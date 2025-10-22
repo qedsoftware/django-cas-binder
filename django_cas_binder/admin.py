@@ -42,7 +42,7 @@ def fetch_universal_ids_from_cas(emails):
 
 
 class CasAwareUserAdmin(UserAdmin):
-    actions = UserAdmin.actions + ['export_users', 'enable_cas_login']
+    actions = [*UserAdmin.actions, 'export_users', 'enable_cas_login']
 
     def get_actions(self, request):
         actions = super().get_actions(request)
