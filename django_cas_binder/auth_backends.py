@@ -50,7 +50,7 @@ class CASBinderBackend(ModelBackend):
                 setattr(user, attr, attributes[attr])
         user.save()
 
-    def authenticate(self, ticket, service, request=None):
+    def authenticate(self, request, ticket, service):
         """Verifies CAS ticket and gets or creates user object"""
         client = get_cas_client(service_url=service)
         universal_id, attributes, pgtiou = client.verify_ticket(ticket)
@@ -96,19 +96,3 @@ class CASBinderBackend(ModelBackend):
             service=service,
         )
         return user
-
-    def get_user(self, user_id):
-        """Retrieve the user's entry in the user model if it exists"""
-
-        try:
-            return self.user_model.objects.get(pk=user_id)
-        except self.user_model.DoesNotExist:
-            return None
-
-    def user_can_authenticate(self, user):
-        """Added for compatibility with older Django versions (1.9), which
-        don't implement user_can_authenticate.
-
-        Field `active` is not considered here. CAS server should care for that.
-        """
-        return True
